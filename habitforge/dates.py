@@ -13,6 +13,7 @@ FREQUENCIES = ("daily", "weekly")
 
 
 def today() -> date:
+    """Today's date in local time."""
     return date.today()
 
 
@@ -34,7 +35,7 @@ def period_start(ordinal: int, frequency: str) -> date:
         # Monday ordinals are 1 (mod 7) — 0001-01-01 was a Monday — so the
         # inverse of period_ordinal's //7 is *7 + 1, not *7.
         return date.fromordinal(ordinal * 7 + 1)
-    raise ValueError(f"unknown frequency: {frequency!r}")
+    raise ValueError(f"unknown frequency: {frequency!r} (expected 'daily' or 'weekly')")
 
 
 def period_label(ordinal: int, frequency: str) -> str:
@@ -63,4 +64,5 @@ def periods_between(start: date, end: date, frequency: str) -> list[int]:
 
 
 def week_monday(day: date) -> date:
+    """Monday of the ISO week containing `day` (the day itself if Monday)."""
     return day - timedelta(days=day.weekday())
