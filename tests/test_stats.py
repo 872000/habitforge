@@ -72,3 +72,13 @@ def test_habit_stats_pending_today(db, ref):
     assert stats.period_complete is False
     assert stats.done_this_period == 0
     assert stats.current_streak == 1  # yesterday's streak still alive
+
+
+def test_habit_stats_ignores_future_checkin_later_this_week(ref):
+    # ref is a Wednesday; a Friday check-in is in the same ISO week but
+    # has not happened yet, so it must not complete the period.
+    stats = habit_stats(1, "Run", "weekly", 1, [ref + timedelta(days=2)], ref)
+    assert stats.done_this_period == 0
+    assert stats.period_complete is False
+    assert stats.current_streak == 0
+    assert stats.rate_7d == 0.0

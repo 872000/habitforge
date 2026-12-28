@@ -117,6 +117,10 @@ def habit_stats(
 ) -> HabitStats:
     """Build the full stats row for one habit as of `ref` (default: today)."""
     ref = ref or d.today()
+    # Future-dated check-ins have not happened yet. Filtering by day (not
+    # just by period, as streaks() does) also excludes a check-in later
+    # this week from a weekly habit's done_this_period/period_complete.
+    checkin_days = [day for day in checkin_days if day <= ref]
     completed = completed_periods(checkin_days, frequency, target)
     current, longest = streaks(completed, frequency, ref)
     current_period = d.period_ordinal(ref, frequency)
